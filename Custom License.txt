@@ -1,0 +1,28 @@
+Custom License
+Copyright (c) [2025], [Naveen.K/Rabbit Codes]
+
+Terms and Conditions
+Personal Use:
+You are permitted to use the code for personal or non-commercial educational purposes only. This includes experimenting, learning, and personal projects. You must retain the copyright notice and any other disclaimers in all copies.
+
+Commercial Use:
+Any commercial use, including but not limited to using the code in applications, products, or services sold or licensed for profit, requires prior written permission and the purchase of a paid license. Please contact the author at [Your Contact Info] to inquire about licensing options.
+
+Redistribution:
+Redistribution of the code, in its original or modified form, is prohibited. You may not distribute the code publicly or privately without explicit permission from the author.
+
+Modifications:
+You may modify the code for personal use. However, any modifications made to the code for redistribution or commercial use must adhere to the terms of this license and be approved by the author.
+
+Attribution:
+When using the code for personal or non-commercial purposes, you must credit the original author. The credit should include the name of the author, the year of creation, and a link to the original source (if applicable).
+
+No Warranty:
+The code is provided "as-is," without warranty of any kind, either express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, or non-infringement. The author shall not be liable for any damages arising from the use of the code.
+
+Enforcement:
+Any violation of the terms of this license may result in legal action. The author reserves the right to enforce the terms and seek damages for violations.
+
+Termination:
+This license will automatically terminate if you violate any of its terms. Upon termination, you must cease using and redistributing the code.
+

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Professional Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', sans-serif;
+            background-color: #000000;
+            color: #111111;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(to right, #08e300, #0be216); /* Green gradient */
+            padding: 1.5rem 3rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 2.4rem;
+            color: #050505;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        /* Navigation Menu */
+        nav {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #ff9800;
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+        }
+
+        .menu-toggle .bar {
+            width: 30px;
+            height: 5px;
+            margin: 5px;
+            background-color: #ffffff;
+            transition: 0.3s;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links.active {
+            display: block;
+            position: absolute;
+            top: 70px;
+            right: 20px;
+            background-color: #333;
+            width: 250px;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+
+        .about img {
+            max-width: 150px;
+            border-radius: 50%;
+            margin-top: 1rem;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .about img:hover {
+            transform: scale(1.1);
+        }
+
+        .skills .progress-bar {
+            background: #f1f1f1;
+            border-radius: 5px;
+            margin: 1rem 0;
+            height: 25px;
+        }
+
+        .skills .progress-bar div {
+            height: 100%;
+            border-radius: 5px;
+            background: #4caf50;
+            text-align: center;
+            color: white;
+            line-height: 25px;
+        }
+
+        .experience .timeline {
+            list-style-type: none;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .experience .timeline::before {
+            content: "";
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            background-color: #4caf50;
+            left: 30px;
+        }
+
+        .experience .timeline li {
+            padding-left: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .experience .timeline li::before {
+            content: "";
+            width: 15px;
+            height: 15px;
+            background-color: #4caf50;
+            border-radius: 50%;
+            position: absolute;
+            left: 20px;
+            top: 0;
+        }
+
+        .testimonials {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            overflow: hidden;
+        }
+
+        .testimonials blockquote {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            width: 350px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .testimonials blockquote:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact form input,
+        .contact form textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            background: #f9f9f9;
+            color: #333;
+            transition: border 0.3s ease;
+        }
+
+        .contact form input:focus,
+        .contact form textarea:focus {
+            border-color: #4caf50;
+        }
+
+        .contact form button {
+            background: #4caf50;
+            color: #fff;
+            padding: 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: background 0.3s ease;
+        }
+
+        .contact form button:hover {
+            background: #45a049;
+        }
+
+        footer {
+            background: #333;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        footer p {
+            color: #ffffff;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        footer .socials a {
+            color: #ffffff;
+            margin: 0 1.5rem;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer .socials a:hover {
+            color: #e30606;
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: fadeOut 1.5s forwards;
+        }
+
+        @keyframes fadeOut {
+            0% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .testimonials {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="loading-screen">
+        <h1>Loading...</h1>
+    </div>
+
+    <header>
+        <h1>Welcome to My Portfolio</h1>
+        <div class="menu-toggle">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+        <nav>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <section id="about" class="about">
+        <h2>ABOUT ME</h2>
+        <p>Hi, I am Naveen! I am passionate about coding, solving problems, and creating innovative solutions. I am a first-year BTech IT student at EGS Pillay Engineering College, Nagapattinam, and I am eager to make a mark in the tech industry.</p>
+    </section>
+    
+    <section id="projects" class="projects">
+        <h2>PROJECTS</h2>
+        <p>Explore my projects built with the latest technologies that showcase my skills in programming and design.</p>
+        <ul>
+            <li>
+                <h3>Python Number Guessing Game</h3>
+                <p>A fun game built using Python where you guess a number, and the program provides feedback on whether it's too high or low.</p>
+            </li>
+            <li>
+                <h3>Scientific Calculator</h3>
+                <p>A scientific calculator built with Python that can handle advanced mathematical operations.</p>
+            </li>
+            <li>
+                <h3>Rock-Paper-Scissors Game</h3>
+                <p>Developed a Python-based Rock-Paper-Scissors game to challenge your friends and test your skills.</p>
+            </li>
+            <li>
+                <h3>Age Calculator</h3>
+                <p>The Age Calculator is a Python program that calculates a person's age based on their birthdate. By entering your birthdate, it will tell you your exact age in years, months, and days. This project helps practice handling dates and user input in Python.</p>
+            </li>
+       
+
+    </section>
+
+    <section id="skills" class="skills">
+        <h2>SKILLS</h2>
+        <div class="progress-bar">
+            <div style="width: 90%;">Python</div>
+        </div>
+        <div class="progress-bar">
+            <div style="width: 65%;">C Language</div>
+        </div>
+    
+    </section>
+
+    <section id="experience" class="experience">
+        <h2>EXPERIENCE</h2>
+        <ul class="timeline">
+            <li>
+                <p><strong>GTECH Computer Education</strong> - Python and C Language courses completed</p>
+            </li>
+            <li>
+                <p><strong>Freelance Projects</strong> - Developed custom Python scripts and applications</p>
+            </li>
+        </ul>
+    </section>
+    
+    <section id="contact" class="contact">
+        <h2>CONTACT ME</h2>
+        <form action="#">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <p>If you would like to get in touch, feel free to email me at:</p>
+        <a href="mailto:rccustomercare018@gmail.com">rccustomercare018@gmail.com</a>
+    </section>
+    
+    <footer>
+        <p>Contact me at: <a href="mailto:rccustomercare018@gmail.com">rccustomercare018@gmail.com</a></p>
+    </footer>
+    
+
+    <footer>
+        <p>© 2025 Naveen K - All Rights Reserved</p>
+        <div class="socials">
+            <a href="https://www.linkedin.com/in/naveen025/" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/knaveen-developer" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://x.com/k_naveen_02530_"><i class="fas fa-twitter"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Toggle for Mobile View
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Remove loading screen after a short delay
+        window.addEventListener('load', () => {
+            const loadingScreen = document.querySelector('.loading-screen');
+            setTimeout(() => {
+                loadingScreen.style.display = 'none';
+            }, 1500); // Adjust the delay as needed
+        });
+    </script>
+</body>
+
+</html>
